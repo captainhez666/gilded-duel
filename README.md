@@ -1,7 +1,9 @@
 # Gilded Duel
 
+[![make.fun bounty entry](https://img.shields.io/badge/make.fun-bounty_entry-e6007e)](https://make.fun/bounty/best-card-game-20261218-0000) [![Make the best card game](https://img.shields.io/badge/bounty-Make_the_best_card_game-111111)](https://make.fun/bounty/best-card-game-20261218-0000) [![Built for make.fun](https://img.shields.io/badge/built_for-make.fun-e6007e)](https://make.fun)
+
 A pocket card duel against an AI Rival, built for the make.fun card game bounty:
-[Make the best card game](https://make.fun/bounty/best-card-game-20261218-0000)
+[Make the best card game](https://make.fun/bounty/best-card-game-20261218-0000).
 
 ## How to play
 
