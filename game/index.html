@@ -1,96 +1,88 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gilded Duel — Ember vs Tide</title>
-<style>
-*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:#101820;color:#f3e9d2;min-height:100vh;background:radial-gradient(1100px 600px at 50% -10%,#2b4a5a,#101820 65%)}
-#app{max-width:1180px;margin:0 auto;padding:18px 22px 26px}
-header{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 12px}
-h1{font-size:30px;letter-spacing:3px;color:#e8c877;text-shadow:0 2px 10px #000}h1 small{display:block;font-size:12px;letter-spacing:5px;color:#9fb6bd;margin-top:2px}
-#score{font-size:15px;background:#0008;border:1px solid #e8c87766;border-radius:10px;padding:8px 14px}
-.table{background:radial-gradient(800px 420px at 50% 45%,#1e5c46,#123c2e 70%);border:3px solid #8a6a34;border-radius:26px;padding:16px 20px;box-shadow:inset 0 0 80px #000a,0 18px 40px #000a}
-.row{display:flex;align-items:center;gap:16px}.who{min-width:170px}.who b{font-size:19px;color:#fff}.hp{height:16px;background:#000a;border:1px solid #fff5;border-radius:8px;overflow:hidden;margin:5px 0}.hp i{display:block;height:100%;background:linear-gradient(90deg,#c0392b,#e67e22);transition:width .5s}.who span{font-size:14px;color:#d8e6da}
-.hand{display:flex;gap:12px;flex:1;justify-content:center;min-height:168px;align-items:center}
-.card{width:118px;height:164px;border-radius:12px;padding:9px;position:relative;color:#1c1710;background:linear-gradient(160deg,#fdf6e0,#e9d9ae);border:2px solid #8a6a34;box-shadow:0 8px 16px #0009;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:center}
-.card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 16px 24px #000b}.card.off{opacity:.45;cursor:not-allowed}.card.back{background:repeating-linear-gradient(45deg,#5b2333 0 10px,#712c40 10px 20px);border-color:#e8c877;color:#e8c877;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:default}
-.cost{position:absolute;top:-9px;left:-9px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd4ff,#1668a8);color:#fff;font-weight:bold;font-size:18px;line-height:34px;border:2px solid #dff3ff;box-shadow:0 3px 8px #0008}
-.suit{font-size:30px;line-height:1}.cname{font-weight:bold;font-size:15px;margin:4px 0 2px}.csuit{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b5a33}.power{font-size:30px;font-weight:bold;margin:4px 0}.ctext{font-size:11.5px;line-height:1.35;color:#4a3f28}
-.ember{color:#c0392b}.tide{color:#1668a8}.stone{color:#7a5c2e}.leaf{color:#2e7d32}
-.mid{display:flex;justify-content:space-between;align-items:center;margin:12px 4px;gap:14px}
-#log{flex:1;height:74px;overflow:auto;background:#0007;border:1px solid #ffffff2a;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.45}
-button{font-family:inherit;font-size:16px;padding:12px 22px;border-radius:10px;border:2px solid #e8c877;background:linear-gradient(#8a6a34,#6d5326);color:#fff8e6;cursor:pointer;box-shadow:0 6px 14px #0008}button:hover{filter:brightness(1.15)}button:disabled{opacity:.5}
-#energy{font-size:17px;color:#7fd4ff;white-space:nowrap}
-.overlay{position:fixed;inset:0;background:#0a0f14d9;display:none;align-items:center;justify-content:center;z-index:5}
-.overlay.on{display:flex}.panel{text-align:center;max-width:640px;padding:44px 52px;background:linear-gradient(165deg,#1d2c38,#101820);border:2px solid #e8c877;border-radius:22px;box-shadow:0 30px 70px #000}
-.panel h2{font-size:52px;letter-spacing:4px;color:#e8c877;margin-bottom:8px}.panel p{font-size:17px;line-height:1.6;color:#d8e2e6;margin:10px 0 20px}.panel .suits{font-size:26px;letter-spacing:14px;margin:12px 0}
-.hint{font-size:13px;color:#9fb6bd;margin-top:14px}
-@media(max-width:760px){.card{width:86px;height:128px}.who{min-width:110px}.hand{flex-wrap:wrap}}
-</style></head><body>
-<div id="app">
-<header><h1>GILDED DUEL<small>EMBER · TIDE · STONE · LEAF</small></h1><div id="score">Round 1 · Score 0 · Deck 20</div></header>
-<div class="table">
- <div class="row"><div class="who"><b>⚔ The Rival</b><div class="hp"><i id="ehp" style="width:100%"></i></div><span id="ehpt">24 / 24 HP · Shield 0</span></div><div class="hand" id="ehand"></div></div>
- <div class="mid"><div id="log"></div><div id="energy">◆◆◆ Energy 3</div><button id="end">End Turn ⏎</button></div>
- <div class="row"><div class="who"><b>🛡 You</b><div class="hp"><i id="php" style="width:100%"></i></div><span id="phpt">24 / 24 HP · Shield 0</span></div><div class="hand" id="phand"></div></div>
-</div>
-<p class="hint">Click a card (or press 1–7) to play it · E ends your turn · R restarts. Suit wheel: Ember burns Leaf, Leaf cracks Stone, Stone dams Tide, Tide quenches Ember — a winning suit deals +2. First duelist to 0 HP falls.</p>
-</div>
-<div class="overlay" id="title"><div class="panel"><h2>GILDED DUEL</h2><div class="suits"><span class="ember">▲</span><span class="tide">●</span><span class="stone">■</span><span class="leaf">◆</span></div>
-<p>A pocket card duel against the Rival. Spend energy on strikes, guards and mends, ride the suit wheel for +2 damage, and bring the Rival from 24 HP to zero before your own health runs out.</p>
-<button id="start">⚔ Start the Duel</button><p class="hint">Ember ▲ beats Leaf ◆ · Leaf beats Stone ■ · Stone beats Tide ● · Tide beats Ember</p></div></div>
-<div class="overlay" id="over"><div class="panel"><h2 id="overh">VICTORY</h2><p id="overp"></p><button id="again">↻ Duel Again</button></div></div>
+<html lang="en"><head><meta charset="utf-8"><title>Gilded Duel</title>
+<style>body{margin:0;font-family:Georgia,serif;background:#141a22;color:#f2e7cd}main{max-width:1120px;margin:auto;padding:20px}h1{color:#e6c46f;letter-spacing:3px}.felt{background:radial-gradient(circle at 50% 40%,#20573f,#102e22);border:3px solid #8a6a34;border-radius:24px;padding:18px}.side{display:flex;gap:18px;align-items:center;min-height:170px}.who{width:180px}.hp{height:14px;background:#000;border:1px solid #fff6;border-radius:7px;overflow:hidden}.hp i{display:block;height:100%;background:linear-gradient(90deg,#b03a2e,#e67e22)}.hand{display:flex;gap:12px;flex:1;justify-content:center;flex-wrap:wrap}.card{width:116px;height:162px;border-radius:12px;padding:10px;text-align:center;background:linear-gradient(160deg,#fdf6df,#ead9ab);color:#211a10;position:relative;border:2px solid #8a6a34;cursor:pointer}.card.dim{opacity:.45}.card.back{background:repeating-linear-gradient(45deg,#5b2333 0 10px,#74304a 10px 20px);color:#e6c46f;display:flex;align-items:center;justify-content:center;font-size:34px}.cost{position:absolute;top:-9px;left:-9px;width:32px;height:32px;border-radius:50%;background:#1668a8;color:#fff;font-weight:bold;line-height:32px}.glyph{font-size:30px}.name{font-weight:bold}.kind{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b5a33}.pow{font-size:30px;font-weight:bold}.Ember{color:#c0392b}.Tide{color:#1668a8}.Stone{color:#7a5c2e}.Leaf{color:#2e7d32}.mid{display:flex;gap:14px;align-items:center;margin:10px 0}#log{flex:1;height:72px;overflow:auto;background:#0008;border-radius:10px;padding:8px 12px}button{font:inherit;padding:11px 20px;border-radius:10px;border:2px solid #e6c46f;background:#6d5326;color:#fff8e6;cursor:pointer}.veil{position:fixed;inset:0;background:#0a0f14e0;display:none;align-items:center;justify-content:center}.veil.on{display:flex}.panel{text-align:center;padding:42px 50px;border:2px solid #e6c46f;border-radius:20px;background:#1b2836}.panel h2{font-size:50px;color:#e6c46f;letter-spacing:4px}</style></head>
+<body><main><h1>GILDED DUEL</h1><div id="score"></div><div class="felt">
+<div class="side"><div class="who"><b>The Rival</b><div class="hp"><i id="ehp"></i></div><span id="ehpt"></span></div><div class="hand" id="ehand"></div></div>
+<div class="mid"><div id="log"></div><span id="energy"></span><button id="end">End Turn</button></div>
+<div class="side"><div class="who"><b>You</b><div class="hp"><i id="php"></i></div><span id="phpt"></span></div><div class="hand" id="phand"></div></div></div>
+<p>Click a card to play it, or press End Turn when your energy is spent. Ember beats Leaf, Leaf beats Stone, Stone beats Tide, Tide beats Ember (+2 damage).</p></main>
+<div class="veil" id="title"><div class="panel"><h2>GILDED DUEL</h2><p>Bring the Rival from 24 HP to zero.</p><button id="start">Start the Duel</button></div></div>
+<div class="veil" id="over"><div class="panel"><h2 id="overh">VICTORY</h2><p id="overp"></p><button id="again">Duel Again</button></div></div>
 <script>
-const SUITS={Ember:{g:'▲',c:'ember',beats:'Leaf'},Tide:{g:'●',c:'tide',beats:'Ember'},Stone:{g:'■',c:'stone',beats:'Tide'},Leaf:{g:'◆',c:'leaf',beats:'Stone'}};
-const NAMES={Ember:['Cinder Jab','Flame Arc','Pyre Spear','Ashen Roar','Magma Brand'],Tide:['Riptide Cut','Cold Surge','Wave Breaker','Deep Current','Frost Lash'],Stone:['Rockfall','Granite Fist','Quake Slam','Iron Bastion','Mountain Guard'],Leaf:['Thorn Volley','Vine Snare','Bloom Mend','Root Ward','Petal Storm']};
-let seed=+(new URLSearchParams(location.search).get('seed')||Date.now()%100000);
-const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
-const pick=a=>a[Math.floor(rnd()*a.length)];
-function makeCard(){const suit=pick(Object.keys(SUITS)),roll=rnd();let kind,cost,power,text;
- if(roll<.55){kind='strike';cost=1+Math.floor(rnd()*3);power=2+cost*2+Math.floor(rnd()*3);text=`Deal ${power} damage.`}
- else if(roll<.75){kind='guard';cost=1+Math.floor(rnd()*2);power=3+cost*2;text=`Gain ${power} shield.`}
- else if(roll<.9){kind='mend';cost=2;power=4+Math.floor(rnd()*3);text=`Restore ${power} HP.`}
- else{kind='surge';cost=1;power=2;text='Draw 2 cards.'}
- return{suit,kind,cost,power,text,name:pick(NAMES[suit])}}
-let S;
-function newGame(staged){S={php:24,ehp:24,psh:0,esh:0,energy:3,maxE:3,round:1,score:0,deck:Array.from({length:24},makeCard),phand:[],ehand:[],lastP:null,lastE:null,over:false,busy:false};
- for(let i=0;i<5;i++){S.phand.push(S.deck.pop());S.ehand.push(S.deck.pop())}
- if(staged==='table'||staged==='battle'||staged==='win'){S.php=staged==='win'?14:19;S.ehp=staged==='win'?0:staged==='battle'?11:17;S.psh=4;S.esh=3;S.round=staged==='win'?7:4;S.score=staged==='win'?128:64;S.energy=4;S.maxE=5;S.lastE='Leaf';S.lastP='Ember'}
- log(staged?'The duel is joined — Ember answers Leaf on the suit wheel.':'A new duel begins. Play a card, then end your turn.');render();
- if(staged==='win')endGame(true)}
-const $=id=>document.getElementById(id);
-function log(m){const l=$('log');l.innerHTML+=`<div>${m}</div>`;l.scrollTop=l.scrollHeight}
-function cardHTML(c,playable,i){const s=SUITS[c.suit];return`<div class="card ${playable?'':'off'}" data-i="${i}" title="${c.name}"><div class="cost">${c.cost}</div><div class="suit ${s.c}">${s.g}</div><div class="cname">${c.name}</div><div class="csuit">${c.suit} · ${c.kind}</div><div class="power ${s.c}">${c.kind==='surge'?'✦':c.power}</div><div class="ctext">${c.text}</div></div>`}
-function render(){$('php').style.width=Math.max(0,S.php/24*100)+'%';$('ehp').style.width=Math.max(0,S.ehp/24*100)+'%';
- $('phpt').textContent=`${Math.max(0,S.php)} / 24 HP · Shield ${S.psh}`;$('ehpt').textContent=`${Math.max(0,S.ehp)} / 24 HP · Shield ${S.esh}`;
- $('score').textContent=`Round ${S.round} · Score ${S.score} · Deck ${S.deck.length}`;
- $('energy').textContent='◆'.repeat(S.energy)+'◇'.repeat(Math.max(0,S.maxE-S.energy))+` Energy ${S.energy}/${S.maxE}`;
- $('phand').innerHTML=S.phand.map((c,i)=>cardHTML(c,c.cost<=S.energy&&!S.busy&&!S.over,i)).join('')||'<span>No cards — end your turn.</span>';
- $('ehand').innerHTML=S.ehand.map(()=>'<div class="card back">✦</div>').join('');
- document.querySelectorAll('#phand .card').forEach(el=>el.onclick=()=>play(+el.dataset.i));
- $('end').disabled=S.busy||S.over}
-function damage(who,amt){if(who==='e'){const blocked=Math.min(S.esh,amt);S.esh-=blocked;S.ehp-=amt-blocked;S.score+=amt*2}else{const blocked=Math.min(S.psh,amt);S.psh-=blocked;S.php-=amt-blocked}}
-function apply(c,side){const foeLast=side==='p'?S.lastE:S.lastP;const bonus=foeLast&&SUITS[c.suit].beats===foeLast;
- if(c.kind==='strike'){const amt=c.power+(bonus?2:0);damage(side==='p'?'e':'p',amt);log(`${side==='p'?'You play':'Rival plays'} <b>${c.name}</b> (${c.suit} ${c.power}) — ${amt} damage${bonus?' <b>+ suit bonus!</b>':''}.`)}
- else if(c.kind==='guard'){if(side==='p')S.psh+=c.power;else S.esh+=c.power;log(`${side==='p'?'You raise':'Rival raises'} <b>${c.name}</b> — +${c.power} shield.`)}
- else if(c.kind==='mend'){if(side==='p')S.php=Math.min(24,S.php+c.power);else S.ehp=Math.min(24,S.ehp+c.power);log(`${side==='p'?'You cast':'Rival casts'} <b>${c.name}</b> — restore ${c.power} HP.`)}
- else{const hand=side==='p'?S.phand:S.ehand;for(let i=0;i<2&&S.deck.length&&hand.length<7;i++)hand.push(S.deck.pop());log(`${side==='p'?'You play':'Rival plays'} <b>${c.name}</b> — draw 2.`)}
- if(side==='p')S.lastP=c.suit;else S.lastE=c.suit}
-function play(i){if(S.busy||S.over)return;const c=S.phand[i];if(!c||c.cost>S.energy)return;S.energy-=c.cost;S.phand.splice(i,1);apply(c,'p');render();checkEnd()}
-function checkEnd(){if(S.ehp<=0)endGame(true);else if(S.php<=0)endGame(false)}
-function endGame(won){S.over=true;$('overh').textContent=won?'🏆 VICTORY':'💀 DEFEAT';
- $('overp').textContent=won?`The Rival falls in round ${S.round}. Final score ${S.score} — the gilded table is yours.`:`You fall in round ${S.round} with a score of ${S.score}. Shuffle up and duel again.`;
- $('over').classList.add('on');render()}
-$('end').onclick=()=>{if(S.busy||S.over)return;S.busy=true;log('— Rival\'s turn —');render();let e=S.maxE;
- const step=()=>{if(S.over)return;const affordable=S.ehand.map((c,i)=>[c,i]).filter(([c])=>c.cost<=e);
-  if(!affordable.length){S.round++;S.maxE=Math.min(6,S.maxE+ (S.round%2?0:1));S.energy=S.maxE;S.psh=0;
-   if(S.deck.length&&S.phand.length<7)S.phand.push(S.deck.pop());if(S.deck.length&&S.ehand.length<7)S.ehand.push(S.deck.pop());
-   S.busy=false;log(`— Round ${S.round}: your move, ${S.energy} energy —`);render();return}
-  affordable.sort((a,b)=>((S.ehp<9&&b[0].kind==='mend')?99:b[0].power)-((S.ehp<9&&a[0].kind==='mend')?99:a[0].power));
-  const[c,i]=affordable[0];e-=c.cost;S.ehand.splice(i,1);apply(c,'e');render();checkEnd();if(!S.over)setTimeout(step,650)};
- setTimeout(step,550)};
-$('start').onclick=()=>{$('title').classList.remove('on')};
-$('again').onclick=()=>{$('over').classList.remove('on');newGame()};
-document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='7')play(+e.key-1);else if(e.key==='e'||e.key==='E')$('end').click();else if(e.key==='r'||e.key==='R'){$('over').classList.remove('on');$('title').classList.remove('on');newGame()}});
-const shot=new URLSearchParams(location.search).get('shot');
-newGame(shot&&shot!=='title'?shot:null);
-if(shot==='title'||!shot)$('title').classList.add('on');
+"use strict";
+const WHEEL={Ember:"Leaf",Leaf:"Stone",Stone:"Tide",Tide:"Ember"};
+const GLYPH={Ember:"▲",Tide:"●",Stone:"■",Leaf:"◆"};
+const TITLES={Ember:["Cinder Jab","Flame Arc","Pyre Spear","Ashen Roar"],Tide:["Riptide Cut","Cold Surge","Wave Breaker","Frost Lash"],Stone:["Rockfall","Granite Fist","Quake Slam","Iron Bastion"],Leaf:["Thorn Volley","Vine Snare","Bloom Mend","Root Ward"]};
+let seed=Number(new URLSearchParams(location.search).get("seed")||7);
+function rand(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+function choose(list){return list[Math.floor(rand()*list.length)];}
+function drawCard(){
+  const suit=choose(Object.keys(WHEEL)),roll=rand();
+  let kind="strike",cost=1+Math.floor(rand()*3),power=4+cost*2;
+  if(roll>0.55&&roll<=0.75){kind="guard";cost=1+Math.floor(rand()*2);power=3+cost*2;}
+  if(roll>0.75&&roll<=0.9){kind="mend";cost=2;power=5;}
+  if(roll>0.9){kind="surge";cost=1;power=2;}
+  const text={strike:"Deal "+power+" damage.",guard:"Gain "+power+" shield.",mend:"Restore "+power+" HP.",surge:"Draw 2 cards."}[kind];
+  return{suit,kind,cost,power,text,name:choose(TITLES[suit])};
+}
+let G;
+function freshGame(scene){
+  G={php:24,ehp:24,psh:0,esh:0,energy:3,maxE:3,round:1,score:0,deck:Array.from({length:24},drawCard),phand:[],ehand:[],lastP:null,lastE:null,over:false,busy:false};
+  for(let i=0;i<5;i++){G.phand.push(G.deck.pop());G.ehand.push(G.deck.pop());}
+  if(scene&&scene!=="title"){G.php=scene==="win"?14:19;G.ehp=scene==="win"?0:11;G.psh=4;G.esh=3;G.round=4;G.score=64;G.energy=4;G.maxE=5;G.lastP="Ember";G.lastE="Leaf";}
+  note("The duel is joined. Play a card, then end your turn.");paint();
+  if(scene==="win")finish(true);
+}
+const el=(id)=>document.getElementById(id);
+function note(msg){const box=el("log");box.innerHTML+="<div>"+msg+"</div>";box.scrollTop=1e9;}
+function cardFace(c,playable,i){
+  return '<div class="card'+(playable?"":" dim")+'" data-i="'+i+'"><div class="cost">'+c.cost+'</div><div class="glyph '+c.suit+'">'+GLYPH[c.suit]+'</div><div class="name">'+c.name+'</div><div class="kind">'+c.suit+" "+c.kind+'</div><div class="pow '+c.suit+'">'+(c.kind==="surge"?"✦":c.power)+'</div><div>'+c.text+"</div></div>";
+}
+function paint(){
+  el("php").style.width=Math.max(0,G.php/24*100)+"%";
+  el("ehp").style.width=Math.max(0,G.ehp/24*100)+"%";
+  el("phpt").textContent=Math.max(0,G.php)+" / 24 HP · Shield "+G.psh;
+  el("ehpt").textContent=Math.max(0,G.ehp)+" / 24 HP · Shield "+G.esh;
+  el("score").textContent="Round "+G.round+" · Score "+G.score+" · Deck "+G.deck.length;
+  el("energy").textContent="Energy "+G.energy+"/"+G.maxE;
+  el("phand").innerHTML=G.phand.map((c,i)=>cardFace(c,c.cost<=G.energy&&!G.busy&&!G.over,i)).join("");
+  el("ehand").innerHTML=G.ehand.map(()=>'<div class="card back">✦</div>').join("");
+  document.querySelectorAll("#phand .card").forEach((n)=>n.onclick=()=>playCard(Number(n.dataset.i)));
+  el("end").disabled=G.busy||G.over;
+}
+function hit(target,amount){
+  if(target==="e"){const b=Math.min(G.esh,amount);G.esh-=b;G.ehp-=amount-b;G.score+=amount*2;}
+  else{const b=Math.min(G.psh,amount);G.psh-=b;G.php-=amount-b;}
+}
+function resolve(card,side){
+  const foe=side==="p"?G.lastE:G.lastP,bonus=foe&&WHEEL[card.suit]===foe;
+  const actor=side==="p"?"You play":"Rival plays";
+  if(card.kind==="strike"){const amt=card.power+(bonus?2:0);hit(side==="p"?"e":"p",amt);note(actor+" <b>"+card.name+"</b> for "+amt+" damage"+(bonus?" (suit bonus)":"")+".");}
+  else if(card.kind==="guard"){if(side==="p")G.psh+=card.power;else G.esh+=card.power;note(actor+" <b>"+card.name+"</b>, +"+card.power+" shield.");}
+  else if(card.kind==="mend"){if(side==="p")G.php=Math.min(24,G.php+card.power);else G.ehp=Math.min(24,G.ehp+card.power);note(actor+" <b>"+card.name+"</b>, restore "+card.power+" HP.");}
+  else{const hand=side==="p"?G.phand:G.ehand;for(let i=0;i<2&&G.deck.length&&hand.length<7;i++)hand.push(G.deck.pop());note(actor+" <b>"+card.name+"</b>, draw 2.");}
+  if(side==="p")G.lastP=card.suit;else G.lastE=card.suit;
+}
+function playCard(i){if(G.busy||G.over)return;const c=G.phand[i];if(!c||c.cost>G.energy)return;G.energy-=c.cost;G.phand.splice(i,1);resolve(c,"p");paint();settle();}
+function settle(){if(G.ehp<=0)finish(true);else if(G.php<=0)finish(false);}
+function finish(won){G.over=true;el("overh").textContent=won?"VICTORY":"DEFEAT";el("overp").textContent=won?"The Rival falls. Final score "+G.score+".":"You fall with a score of "+G.score+".";el("over").classList.add("on");paint();}
+el("end").onclick=function(){
+  if(G.busy||G.over)return;G.busy=true;note("— Rival's turn —");paint();let purse=G.maxE;
+  (function step(){
+    if(G.over)return;
+    const opts=G.ehand.map((c,i)=>[c,i]).filter(([c])=>c.cost<=purse);
+    if(!opts.length){G.round+=1;G.maxE=Math.min(6,G.maxE+(G.round%2?0:1));G.energy=G.maxE;G.psh=0;G.busy=false;
+      if(G.deck.length&&G.phand.length<7)G.phand.push(G.deck.pop());
+      if(G.deck.length&&G.ehand.length<7)G.ehand.push(G.deck.pop());
+      note("— Round "+G.round+": your move —");paint();return;}
+    opts.sort((a,b)=>b[0].power-a[0].power);
+    const[card,index]=opts[0];purse-=card.cost;G.ehand.splice(index,1);
+    resolve(card,"e");paint();settle();if(!G.over)setTimeout(step,600);
+  })();
+};
+el("start").onclick=()=>el("title").classList.remove("on");
+el("again").onclick=()=>{el("over").classList.remove("on");freshGame();};
+const scene=new URLSearchParams(location.search).get("shot");
+freshGame(scene);
+if(!scene||scene==="title")el("title").classList.add("on");
 </script></body></html>
