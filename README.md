@@ -4,6 +4,8 @@
 ![make.fun rank](https://make.fun/badge/best-card-game-20261218-0000/captainhez666/gilded-duel/rank.svg)
 ![make.fun reward](https://make.fun/badge/best-card-game-20261218-0000/captainhez666/gilded-duel/reward.svg)
 
+Entered in [Make the best card game on make.fun](https://make.fun/bounty/best-card-game-20261218-0000).
+
 A pocket card duel against the Rival, played on a gilded green table. Four
 suits turn on a wheel — Ember ▲ burns Leaf ◆, Leaf cracks Stone ■, Stone dams
 Tide ●, Tide quenches Ember — and a card whose suit beats the last suit your
